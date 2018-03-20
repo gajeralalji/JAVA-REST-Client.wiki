@@ -15,10 +15,11 @@ For Calling REST services use below code and update your Request and Response ac
 
 1) Calling Get Type of Service.
 
-`RESTUtil restUtil = new RESTUtil();
+
+  RESTUtil restUtil = new RESTUtil();
   Map<String, String>  criteria = new HashMap<String, String>();
-  `//add your All Get parameters in below Map`
-  `criteria.put("per_page", "3");
-  `criteria.put("Param_key", PARAM_VALUE);
-  `//pass criteria as null if Get request doesn't need any parameter.
-  `User user = restUtil.sendGetRestRequest(endPointURL, criteria, User.class);`
+  //add your All Get parameters in below Map
+  criteria.put("per_page", "3");
+  criteria.put("Param_key", PARAM_VALUE);
+  //pass criteria as null if Get request doesn't need any parameter.
+  User user = restUtil.sendGetRestRequest(endPointURL, criteria, User.class);
