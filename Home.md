@@ -13,13 +13,26 @@ Java Rest API buit for java developers to consume any type of REST webservices i
 
 For Calling REST services use below code and update your Request and Response according to your services.
 
-1) Calling Get Type of Service.
+# 1) Calling Get Type of Service with JSON Object Response.
 
-`RESTUtil restUtil = new RESTUtil();`
+		RESTUtil restUtil = new RESTUtil();
+		Map<String, String>  criteria = new HashMap<String, String>();
+		//add your All Get parameters in below Map
+		criteria.put("per_page", "3");
+		criteria.put("Param_key", PARAM_VALUE);
+		//pass criteria as null if Get request doesn't need any parameter.
+		User user = restUtil.sendGetRestRequest(endPointURL, criteria, User.class);
 
-`Map<String, String>  criteria = new HashMap<String, String>();`
-//add your All Get parameters in below Map`criteria.put("per_page", "3");
-criteria.put("Param_key", PARAM_VALUE);
-//pass criteria as null if Get request doesn't need any parameter.
-User user = restUtil.sendGetRestRequest(endPointURL, criteria, User.class);
+# 2) Calling Get Type of Service with JsonArray Response.
 
+		RESTUtil restUtil = new RESTUtil();
+		Users users = new Users();
+		List<User> userList = restUtil.sendGetRestJArrayRequest(endPointURL("users"), null, 
+		new TypeToken<List<User>>() {}.getType());
+
+# 3) Calling Get Type of Service with JsonArray Response.
+
+		RESTUtil restUtil = new RESTUtil();
+		Users users = new Users();
+		List<User> userList = restUtil.sendGetRestJArrayRequest(endPointURL("users"), null, 
+		new TypeToken<List<User>>() {}.getType());
