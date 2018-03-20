@@ -9,6 +9,7 @@ Java Rest API buit for java developers to consume any type of REST webservices i
 * Give Package and Class name , Ex: if Generating classes for Response give parent classname like Response.java
 * Select source type JSON Schema or JSON based on your data.
 * Select annotation style as GSON.
+* Download your java class zip and extract and use for consuming your REST services
 * Import Gson-2.8.2.jar to your project
 
 For Calling REST services use below code and update your Request and Response according to your services.
