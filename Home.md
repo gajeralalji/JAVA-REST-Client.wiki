@@ -1,0 +1,24 @@
+Welcome to the JAVA-REST-Client wiki!
+# JAVA-REST-Client
+Java Rest API buit for java developers to consume any type of REST webservices in their java based applications like spring, ADF, any java project. It is easy to use and most of the complexity of marshaling and unmarshalling handled by this client itself. 
+
+# Usage:
+* First according to your request and response create your JAVA POJO classes to store response in java and to send request in java object.
+* Go to http://www.jsonschema2pojo.org/
+* Copy and paste your service JSON response and Request if PUT or POST reuest used in above site.
+* Give Package and Class name , Ex: if Generating classes for Response give parent classname like Response.java
+* Select source type JSON Schema or JSON based on your data.
+* Select annotation style as GSON.
+* Import Gson-2.8.2.jar to your project
+
+For Calling REST services use below code and update your Request and Response according to your services.
+
+1) Calling Get Type of Service.
+
+`RESTUtil restUtil = new RESTUtil();
+  Map<String, String>  criteria = new HashMap<String, String>();
+  `//add your All Get parameters in below Map`
+  `criteria.put("per_page", "3");
+  `criteria.put("Param_key", PARAM_VALUE);
+  `//pass criteria as null if Get request doesn't need any parameter.
+  `User user = restUtil.sendGetRestRequest(endPointURL, criteria, User.class);`
