@@ -28,12 +28,16 @@ For Calling REST services use below code and update your Request and Response ac
 
 		RESTUtil restUtil = new RESTUtil();
 		Users users = new Users();
-		List<User> userList = restUtil.sendGetRestJArrayRequest(endPointURL("users"), null, 
+		List<User> userList = restUtil.sendGetRestJArrayRequest(endPointURL, null, 
 		new TypeToken<List<User>>() {}.getType());
 
-# 3) Calling Get Type of Service with JsonArray Response.
+# 3) Calling Post Type of Service with Object Response.
 
-		RESTUtil restUtil = new RESTUtil();
-		Users users = new Users();
-		List<User> userList = restUtil.sendGetRestJArrayRequest(endPointURL("users"), null, 
-		new TypeToken<List<User>>() {}.getType());
+	   AddressRequest addressRequest= new AddressRequest();
+           addressRequest.setStreetName(streetName);
+           addressRequest.setStreetNumber(streetNo);
+           addressRequest.setDirection(dir);
+           // Let's say you have address service which returns json response based on json request having streetNo, StreetName and Direction you can use this example to send post request by generating request class and response class from json request and response.
+           RESTUtil restUtil= new RESTUtil();
+           AddressResponse addressResponse= restUtil.sendPostRestRequest(fetchUrl, addressRequest, AddressResponse.class);
+
