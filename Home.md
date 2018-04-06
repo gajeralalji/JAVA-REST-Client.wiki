@@ -33,7 +33,7 @@ For Calling REST services use below code and update your Request and Response ac
 
 # 3) Calling Post Type of Service with Object Response.
 
-	   AddressRequest addressRequest= new AddressRequest();
+	           AddressRequest addressRequest= new AddressRequest();
            addressRequest.setStreetName(streetName);
            addressRequest.setStreetNumber(streetNo);
            addressRequest.setDirection(dir);
